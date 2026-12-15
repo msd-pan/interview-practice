@@ -1,75 +1,15 @@
-# Nuxt Minimal Starter
+# Shipment selection · Nuxt practice
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A small Nuxt 3 and TypeScript exercise in passing selected IDs from a Vue form to a Nitro handler. The shipment list is fictional. It resets when you reload the page.
 
-## Setup
+## Try the flow
 
-Make sure to install dependencies:
+Run `npm ci` followed by `npm run dev` and open the Nuxt development URL (configured port 6547). Select two shipments, click **出库**, and check that those rows disappear. Reload to restore the four example rows.
 
-```bash
-# npm
-npm install
+1. The [page](pages/index.vue) keeps selected IDs separate from the displayed shipments.
+2. The [API client](api/shipments.ts) reads the list and sends the selected IDs.
+3. The [GET handler](server/api/shipments/shipments.get.ts) returns fixture data. The [POST handler](server/api/shipments/shipments.post.ts) validates the selection and acknowledges the distinct IDs. It does not write to a database.
 
-# pnpm
-pnpm install
+The storage routes include notes and empty files. The list, merchandise and task pages are separate practice drafts. The external handler is outside this mock flow.
 
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+With Node.js 24 you can run the fixture tests independently using `node --test tests/shipments.test.mjs`.

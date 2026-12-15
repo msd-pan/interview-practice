@@ -1,25 +1,19 @@
 import type { Shipment } from "~/types/shipment/shipment.type";
 
-type ShipmentResponse = {
-  ok: boolean;
-  data: Shipment[];
-};
+const endpoint = "/api/shipments/shipments";
 
-export const retriveShipments = async () => {
-  const { data, error } = await useFetch<ShipmentResponse>(
-    "/api/shipments/shipments"
-  );
+export async function retrieveShipments() {
+  const result = await $fetch<{ ok: boolean; data: Shipment[] }>(endpoint);
+  if (!result.ok) throw new Error("Could not load shipments");
+  return result.data;
+}
 
-  if (error.value) {
-    throw new Error("something went wrong fetching shipments");
-  }
-
-  return data.value?.data ?? [];
-};
-
-export const submitUpdatedShipments = async (shipments: number[]) => {
-  await $fetch("/api/shipments/shipments", {
+export async function submitUpdatedShipments(ids: number[]) {
+  const result = await $fetch<{ ok: boolean; updated: number }>(endpoint, {
     method: "POST",
-    body: { shipments },
+    body: { ids },
   });
-};
+  if (!result.ok || result.updated !== new Set(ids).size) {
+    throw new Error("Selection was not acknowledged");
+  }
+}
